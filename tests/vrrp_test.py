@@ -741,7 +741,7 @@ class TestConfigVRRP(object):
         print(result.exit_code, result.output)
         assert result.exit_code == 0
         assert ('Ethernet64', '8', 'Ethernet72') in db.cfgdb.get_table('VRRP_TRACK')
-        assert db.cfgdb.get_table('VRRP_TRACK')['Ethernet64', '8', 'Ethernet72']['priority_increment'] == '20'
+        assert db.cfgdb.get_table('VRRP_TRACK')['Ethernet64', '8', 'Ethernet72']['priority_decrement'] == '20'
 
         # config interface vrrp track_interface add Ethernet64 8 Ethernet76 30
         result = runner.invoke(
@@ -750,7 +750,7 @@ class TestConfigVRRP(object):
         print(result.exit_code, result.output)
         assert result.exit_code == 0
         assert ('Ethernet64', '8', 'Ethernet76') in db.cfgdb.get_table('VRRP_TRACK')
-        assert db.cfgdb.get_table('VRRP_TRACK')['Ethernet64', '8', 'Ethernet76']['priority_increment'] == '30'
+        assert db.cfgdb.get_table('VRRP_TRACK')['Ethernet64', '8', 'Ethernet76']['priority_decrement'] == '30'
 
         # config interface vrrp track_interface add Ethernet64 8 Ethernet76 25
         result = runner.invoke(
@@ -759,7 +759,7 @@ class TestConfigVRRP(object):
         print(result.exit_code, result.output)
         assert result.exit_code == 0
         assert ('Ethernet64', '8', 'Ethernet76') in db.cfgdb.get_table('VRRP_TRACK')
-        assert db.cfgdb.get_table('VRRP_TRACK')['Ethernet64', '8', 'Ethernet76']['priority_increment'] == '25'
+        assert db.cfgdb.get_table('VRRP_TRACK')['Ethernet64', '8', 'Ethernet76']['priority_decrement'] == '25'
 
         # config interface vrrp track_interface add Ethernet64 8 Ethernet80 80
         result = runner.invoke(
@@ -963,7 +963,7 @@ class TestConfigVRRP(object):
         print(result.exit_code, result.output)
         assert result.exit_code == 0
         assert ('Ethernet64', '8', 'Ethernet72') in db.cfgdb.get_table('VRRP6_TRACK')
-        assert db.cfgdb.get_table('VRRP6_TRACK')['Ethernet64', '8', 'Ethernet72']['priority_increment'] == '20'
+        assert db.cfgdb.get_table('VRRP6_TRACK')['Ethernet64', '8', 'Ethernet72']['priority_decrement'] == '20'
 
         # config interface vrrp6 track_interface add Ethernet64 8 Ethernet76 30
         result = runner.invoke(
@@ -972,7 +972,7 @@ class TestConfigVRRP(object):
         print(result.exit_code, result.output)
         assert result.exit_code == 0
         assert ('Ethernet64', '8', 'Ethernet76') in db.cfgdb.get_table('VRRP6_TRACK')
-        assert db.cfgdb.get_table('VRRP6_TRACK')['Ethernet64', '8', 'Ethernet76']['priority_increment'] == '30'
+        assert db.cfgdb.get_table('VRRP6_TRACK')['Ethernet64', '8', 'Ethernet76']['priority_decrement'] == '30'
 
         # config interface vrrp6 track_interface add Ethernet64 8 Ethernet80 80
         result = runner.invoke(
