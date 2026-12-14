@@ -7544,10 +7544,10 @@ def track_interface(ctx):
 @click.argument('interface_name', metavar='<interface_name>', required=True)
 @click.argument('vrrp_id', metavar='<vrrp_id>', required=True, type=click.IntRange(1, 255))
 @click.argument("track_interface", metavar="<track_interface>", required=True)
-@click.argument('priority_increment', metavar='<priority_increment>', required=True, type=click.IntRange(10, 50),
+@click.argument('priority_decrement', metavar='<priority_decrement>', required=True, type=click.IntRange(10, 50),
                 default=20)
 @click.pass_context
-def add_track_interface(ctx, interface_name, vrrp_id, track_interface, priority_increment):
+def add_track_interface(ctx, interface_name, vrrp_id, track_interface, priority_decrement):
     """add track_interface to the vrrp instance"""
     config_db = ctx.obj["config_db"]
 
@@ -7577,10 +7577,10 @@ def add_track_interface(ctx, interface_name, vrrp_id, track_interface, priority_
 
     track_entry = config_db.get_entry("VRRP_TRACK", (interface_name, str(vrrp_id), track_interface))
     if track_entry:
-        track_entry['priority_increment'] = priority_increment
+        track_entry['priority_decrement'] = priority_decrement
     else:
         track_entry = {}
-        track_entry["priority_increment"] = priority_increment
+        track_entry["priority_decrement"] = priority_decrement
 
     vrrp_track_keys = config_db.get_keys("VRRP_TRACK")
     if vrrp_track_keys:
@@ -8118,10 +8118,10 @@ def vrrp6_track_interface(ctx):
 @click.argument('interface_name', metavar='<interface_name>', required=True)
 @click.argument('vrrp_id', metavar='<vrrp_id>', required=True, type=click.IntRange(1, 255))
 @click.argument("track_interface", metavar="<track_interface>", required=True)
-@click.argument('priority_increment', metavar='<priority_increment>', required=True, type=click.IntRange(10, 50),
+@click.argument('priority_decrement', metavar='<priority_decrement>', required=True, type=click.IntRange(10, 50),
                 default=20)
 @click.pass_context
-def add_track_interface_v6(ctx, interface_name, vrrp_id, track_interface, priority_increment):
+def add_track_interface_v6(ctx, interface_name, vrrp_id, track_interface, priority_decrement):
     """add track_interface to the vrrp instance"""
     config_db = ctx.obj["config_db"]
 
@@ -8164,7 +8164,7 @@ def add_track_interface_v6(ctx, interface_name, vrrp_id, track_interface, priori
 
     # create a new entry
     track6_entry = {}
-    track6_entry["priority_increment"] = priority_increment
+    track6_entry["priority_decrement"] = priority_decrement
     config_db.set_entry("VRRP6_TRACK", (interface_name, str(vrrp_id), track_interface), track6_entry)
 
 
