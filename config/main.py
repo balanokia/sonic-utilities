@@ -80,6 +80,7 @@ from . import switchport
 from . import dns
 from . import bgp_cli
 from . import stp
+from . import topovalid
 from . import evpn_mh
 from . import llr
 from . import bridge_port_protection
@@ -2015,6 +2016,7 @@ config.add_command(evpn_mh.evpn_mh)
 
 # add stp commands
 config.add_command(stp.spanning_tree)
+config.add_command(topovalid.topovalid)
 
 # add llr commands
 config.add_command(llr.llr)
